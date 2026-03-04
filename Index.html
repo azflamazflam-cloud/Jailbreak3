@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>⚡ JB PROMPT • DARK WEB 3D ULTIMATE ⚡</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts Cyberpunk -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- GSAP untuk animasi epic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    
+    <!-- Three.js untuk efek 3D -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            background: #000000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Matrix Rain Background */
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, #000000 100%);
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        canvas#matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Cyber Grid */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 0, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 0, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 2;
+            animation: gridMove 20s linear infinite;
+            perspective: 500px;
+            transform-style: preserve-3d;
+            opacity: 0.3;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateZ(0) rotateX(60deg) translateY(0); }
+            100% { transform: translateZ(0) rotateX(60deg) translateY(40px); }
+        }
+
+        /* Glitch Overlay Enhanced */
+        .glitch-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.3) 0px,
+                rgba(255, 0, 0, 0.1) 2px,
+                rgba(0, 255, 0, 0.1) 4px,
+                rgba(0, 0, 0, 0.3) 6px
+            );
+            pointer-events: none;
+            z-index: 3;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 100% { transform: translateX(0) skewX(0); opacity: 0.3; }
+            25% { transform: translateX(5px) skewX(2deg); opacity: 0.5; }
+            50% { transform: translateX(-5px) skewX(-2deg); opacity: 0.5; }
+            75% { transform: translateX(3px) skewX(1deg); opacity: 0.4; }
+        }
+
+        /* Binary Rain Effect */
+        .binary-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(90deg, 
+                transparent 0px,
+                transparent 20px,
+                rgba(0, 255, 0, 0.02) 21px,
+                transparent 22px);
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        /* Three.js Canvas */
+        #three-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1800px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        /* Dark Web Card */
+        .holo-card {
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px) saturate(300%);
+            -webkit-backdrop-filter: blur(20px) saturate(300%);
+            border-radius: 60px;
+            padding: 50px 45px;
+            box-shadow: 
+                0 0 100px rgba(255, 0, 0, 0.3),
+                0 0 200px rgba(0, 255, 0, 0.2),
+                inset 0 0 50px rgba(255, 0, 0, 0.3);
+            position: relative;
+            animation: containerPulse 3s infinite;
+        }
+
+        @keyframes containerPulse {
+            0%, 100% { box-shadow: 0 0 100px rgba(255,0,0,0.3), 0 0 200px rgba(0,255,0,0.2); }
+            50% { box-shadow: 0 0 150px rgba(255,0,0,0.5), 0 0 250px rgba(0,255,0,0.3); }
+        }
+
+        .holo-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, 
+                #ff0000, #00ff00, #0000ff, #ff0000, #00ff00);
+            background-size: 400% 400%;
+            border-radius: 62px;
+            z-index: -1;
+            animation: borderHolo 3s linear infinite;
+            opacity: 0.7;
+            filter: blur(10px);
+        }
+
+        @keyframes borderHolo {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Title with Glitch */
+        .holo-title {
+            font-family: 'Share Tech Mono', monospace;
+            text-align: center;
+            font-weight: 900;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            position: relative;
+            color: #ff0000;
+            text-shadow: 
+                0 0 30px #ff0000,
+                0 0 60px #00ff00,
+                3px 3px 0 #00ff00,
+                -3px -3px 0 #ff0000;
+            letter-spacing: 8px;
+            animation: glitchTitle 2s infinite;
+        }
+
+        @keyframes glitchTitle {
+            0%, 100% { transform: skewX(0deg); text-shadow: 0 0 30px #ff0000, 0 0 60px #00ff00; }
+            25% { transform: skewX(5deg); text-shadow: -5px 0 #ff0000, 5px 0 #00ff00; }
+            75% { transform: skewX(-5deg); text-shadow: 5px 0 #ff0000, -5px 0 #00ff00; }
+        }
+
+        .holo-title i {
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            margin: 0 15px;
+            filter: drop-shadow(0 0 30px #ff0000) drop-shadow(0 0 60px #00ff00);
+            animation: iconGlitch 3s infinite;
+        }
+
+        @keyframes iconGlitch {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            33% { transform: rotate(10deg) scale(1.2); }
+            66% { transform: rotate(-10deg) scale(1.1); }
+        }
+
+        /* Subtitle with Matrix Effect */
+        .holo-sub {
+            text-align: center;
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: #00ff00;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-bottom: 2px solid #ff0000;
+            border-top: 2px solid #00ff00;
+            font-weight: 600;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            background: linear-gradient(90deg, transparent, rgba(255,0,0,0.2), rgba(0,255,0,0.2), transparent);
+            font-family: 'Share Tech Mono', monospace;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .holo-sub::before {
+            content: '01001110 01000101 01010100 01010111 01001111 01010010 01001011';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            color: rgba(0, 255, 0, 0.1);
+            font-size: 0.8rem;
+            line-height: 1;
+            white-space: nowrap;
+            animation: binaryMove 20s linear infinite;
+        }
+
+        @keyframes binaryMove {
+            from { transform: translateX(100%); }
+            to { transform: translateX(-100%); }
+        }
+
+        .holo-sub i {
+            font-size: 2.2rem;
+            color: #ff0000;
+            filter: drop-shadow(0 0 30px #ff0000) drop-shadow(0 0 60px #00ff00);
+            animation: waGlitch 1.5s infinite;
+        }
+
+        /* Level Selector - DARK WEB STYLE - TANPA GARIS */
+        .level-selector {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 50px 0 60px;
+            flex-wrap: wrap;
+        }
+
+        .level-btn {
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            outline: none;
+            border-radius: 60px;
+            padding: 25px 50px;
+            font-size: clamp(1.4rem, 3.5vw, 2rem);
+            font-weight: 800;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 0 0 40px rgba(255,0,0,0.5);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .level-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .level-btn:hover::before {
+            left: 100%;
+        }
+
+        .level-btn:hover {
+            transform: translateY(-15px) scale(1.1);
+            box-shadow: 0 0 80px #ff0000, 0 0 80px #00ff00;
+        }
+
+        .level-btn.active {
+            background: linear-gradient(45deg, rgba(255,0,0,0.3), rgba(0,255,0,0.3));
+            box-shadow: 0 0 100px #ff0000, 0 0 100px #00ff00;
+        }
+
+        .level-btn i {
+            font-size: 2.2rem;
+            color: #ff0000;
+            filter: drop-shadow(0 0 30px #ff0000);
+            animation: btnIconPulse 2s infinite;
+        }
+
+        @keyframes btnIconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Product Sections */
+        .product-dimension {
+            display: none;
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .product-dimension.active {
+            display: block;
+            opacity: 1;
+            animation: dimensionReveal 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes dimensionReveal {
+            0% { opacity: 0; transform: rotateX(-30deg) translateY(100px) scale(0.8); }
+            100% { opacity: 1; transform: rotateX(0) translateY(0) scale(1); }
+        }
+
+        .dimension-badge {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .badge-3d {
+            display: inline-block;
+            padding: 20px 60px;
+            background: linear-gradient(45deg, #000000, #1a0000);
+            border: none;
+            border-radius: 80px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ff0000;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            box-shadow: 0 0 80px #ff0000, 0 0 80px #00ff00;
+            transform-style: preserve-3d;
+            animation: badgeGlitch 3s infinite;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        @keyframes badgeGlitch {
+            0%, 100% { transform: rotateY(0deg) scale(1); text-shadow: 0 0 20px #ff0000; }
+            25% { transform: rotateY(10deg) scale(1.1); text-shadow: 0 0 40px #00ff00; }
+            75% { transform: rotateY(-10deg) scale(1.1); text-shadow: 0 0 40px #ff0000; }
+        }
+
+        .badge-3d i {
+            margin: 0 15px;
+            color: #00ff00;
+            animation: badgeIcon 2s infinite;
+        }
+
+        @keyframes badgeIcon {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(20deg); }
+        }
+
+        /* 3D Card Grid */
+        .card-grid-3d {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 40px;
+            perspective: 2500px;
+        }
+
+        /* DARK WEB CARD STYLES - TANPA BORDER */
+        .card-3d {
+            background: rgba(0, 0, 0, 0.8);
+            border: none;
+            border-radius: 60px;
+            padding: 40px 30px;
+            backdrop-filter: blur(20px);
+            transition: all 0.5s;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            animation: cardAppear 1s ease;
+        }
+
+        /* Card-specific backgrounds and effects - TANPA BORDER */
+        .card-3d[data-level="ddos"] {
+            background: linear-gradient(145deg, #1a0000, #000000);
+            box-shadow: 0 0 100px #ff0000;
+        }
+
+        .card-3d[data-level="ransomware"] {
+            background: linear-gradient(145deg, #1a1a00, #000000);
+            box-shadow: 0 0 100px #ff6600;
+        }
+
+        .card-3d[data-level="exploit"] {
+            background: linear-gradient(145deg, #001a00, #000000);
+            box-shadow: 0 0 100px #00ff00;
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateZ(-300px) rotateX(30deg) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateZ(0) rotateX(0) scale(1);
+            }
+        }
+
+        .card-3d:hover {
+            transform: translateZ(80px) rotateX(5deg) rotateY(5deg) scale(1.05);
+            box-shadow: 
+                0 0 150px currentColor,
+                0 0 200px currentColor,
+                inset 0 0 50px currentColor;
+        }
+
+        /* Animated Background for Cards */
+        .card-3d::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent 0px,
+                transparent 20px,
+                rgba(255, 255, 255, 0.03) 21px,
+                transparent 22px
+            );
+            animation: cardBgMove 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes cardBgMove {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Holographic Ribbon Enhanced - TANPA BORDER DI RIBBON */
+        .holo-ribbon {
+            position: absolute;
+            top: 40px;
+            right: -50px;
+            background: linear-gradient(45deg, #ff0000, #00ff00, #ff0000);
+            color: #000;
+            padding: 10px 70px;
+            font-weight: 900;
+            transform: rotate(45deg);
+            box-shadow: 0 0 50px currentColor;
+            z-index: 20;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-family: 'Share Tech Mono', monospace;
+            animation: ribbonPulse 2s infinite;
+            border: none;
+        }
+
+        @keyframes ribbonPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Price Button - HACKER STYLE - TANPA GARIS DAN TANPA ICON WA */
+        .price-holo {
+            width: 100%;
+            background: linear-gradient(145deg, #000000, #1a0000);
+            border: none;
+            border-radius: 100px;
+            padding: 35px 30px;
+            font-size: clamp(2.2rem, 5vw, 3rem);
+            font-weight: 900;
+            color: #ff0000;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0; /* Hapus gap karena tidak ada icon */
+            margin-bottom: 40px;
+            text-shadow: 0 0 40px #ff0000, 0 0 80px #00ff00;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 3px;
+        }
+
+        .price-holo::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            background: linear-gradient(45deg, #ff0000, #00ff00, #ff0000, #00ff00);
+            background-size: 300% 300%;
+            border-radius: 100px;
+            z-index: -1;
+            animation: priceGlow 2s linear infinite;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .price-holo:hover::before {
+            opacity: 1;
+        }
+
+        .price-holo:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 100px #ff0000, 0 0 150px #00ff00;
+            color: #fff;
+        }
+
+        @keyframes priceGlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        /* Hapus semua style icon WA dari price button */
+        .price-holo i {
+            display: none; /* Sembunyikan semua icon di dalam price button */
+        }
+
+        /* Feature List - HACKER TERMINAL */
+        .feature-holo {
+            list-style: none;
+            padding: 0 20px;
+            margin-top: 35px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .feature-holo li {
+            color: #00ff00;
+            font-size: 1.3rem;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s;
+            text-shadow: 0 0 15px rgba(0, 255, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-holo li::before {
+            content: '>';
+            position: absolute;
+            left: -30px;
+            color: #ff0000;
+            font-weight: bold;
+            transition: left 0.3s;
+        }
+
+        .feature-holo li:hover::before {
+            left: 5px;
+        }
+
+        .feature-holo li:hover {
+            transform: translateX(25px);
+            border-bottom-color: #ff0000;
+            text-shadow: 0 0 25px #ff0000;
+            color: #fff;
+        }
+
+        .feature-holo li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-holo i {
+            font-size: 2rem;
+            width: 40px;
+            text-align: center;
+            filter: drop-shadow(0 0 15px currentColor);
+        }
+
+        /* Card-specific glow for features */
+        .card-3d[data-level="ddos"] .feature-holo i { color: #ff0000; text-shadow: 0 0 30px #ff0000; }
+        .card-3d[data-level="ransomware"] .feature-holo i { color: #ff6600; text-shadow: 0 0 30px #ff6600; }
+        .card-3d[data-level="exploit"] .feature-holo i { color: #00ff00; text-shadow: 0 0 30px #00ff00; }
+
+        /* XP Bar Enhanced */
+        .xp-bar {
+            margin-top: 30px;
+            height: 12px;
+            background: rgba(255, 0, 0, 0.2);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #00ff00;
+        }
+
+        .xp-progress {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #ff0000, #00ff00, #ff0000);
+            border-radius: 6px;
+            animation: xpPulse 2s infinite;
+            position: relative;
+        }
+
+        .xp-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: xpShine 2s linear infinite;
+        }
+
+        @keyframes xpShine {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        /* Footer - DARK WEB - TANPA GARIS */
+        .holo-footer {
+            margin-top: 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-cyber {
+            padding: 30px;
+            border: none;
+            background: rgba(0,0,0,0.5);
+            border-radius: 80px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 80px rgba(255,0,0,0.3);
+        }
+
+        .footer-text {
+            color: #fff;
+            font-size: 1.4rem;
+            letter-spacing: 10px;
+            text-transform: uppercase;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            text-shadow: 0 0 30px #ff0000, 0 0 60px #00ff00;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .footer-text i {
+            font-size: 2rem;
+            color: #ff0000;
+            animation: footerIcon 3s linear infinite;
+        }
+
+        @keyframes footerIcon {
+            0% { transform: rotate(0deg) scale(1); }
+            33% { transform: rotate(120deg) scale(1.2); }
+            66% { transform: rotate(240deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        /* LOADING SCREEN BARU - PERSEGI PANJANG TERISI */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        .loading-screen.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-container {
+            width: 500px;
+            max-width: 80vw;
+            padding: 40px;
+            border: none;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 100px rgba(255,0,0,0.3), 0 0 100px rgba(0,255,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent 0px,
+                transparent 20px,
+                rgba(255, 0, 0, 0.1) 21px,
+                transparent 22px,
+                transparent 40px,
+                rgba(0, 255, 0, 0.1) 41px,
+                transparent 42px
+            );
+            animation: loadingBgMove 10s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes loadingBgMove {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-title {
+            font-family: 'Share Tech Mono', monospace;
+            color: #00ff00;
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px #00ff00, 0 0 40px #ff0000;
+            letter-spacing: 4px;
+            animation: loadingTitlePulse 2s infinite;
+        }
+
+        @keyframes loadingTitlePulse {
+            0%, 100% { opacity: 1; text-shadow: 0 0 20px #00ff00, 0 0 40px #ff0000; }
+            50% { opacity: 0.8; text-shadow: 0 0 40px #00ff00, 0 0 60px #ff0000; }
+        }
+
+        .loading-title i {
+            margin: 0 15px;
+            color: #ff0000;
+            animation: loadingIcon 3s infinite;
+        }
+
+        @keyframes loadingIcon {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            33% { transform: scale(1.2) rotate(10deg); }
+            66% { transform: scale(1.2) rotate(-10deg); }
+        }
+
+        /* Progress Bar Container - TANPA GARIS */
+        .progress-container {
+            width: 100%;
+            height: 40px;
+            background: rgba(0, 0, 0, 0.5);
+            border: none;
+            position: relative;
+            margin: 30px 0 20px;
+            box-shadow: 0 0 30px #ff0000;
+            overflow: hidden;
+        }
+
+        /* Progress Bar yang Terisi */
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff0000, #00ff00, #ff0000);
+            position: relative;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 40px #00ff00;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(255, 255, 255, 0.3) 50%,
+                transparent 100%);
+            animation: progressShine 2s linear infinite;
+        }
+
+        @keyframes progressShine {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        /* Angka Persentase */
+        .progress-percent {
+            font-family: 'Share Tech Mono', monospace;
+            color: #00ff00;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            text-shadow: 0 0 30px #00ff00, 0 0 60px #ff0000;
+            margin: 20px 0;
+            letter-spacing: 5px;
+        }
+
+        /* Status Text */
+        .progress-status {
+            font-family: 'Share Tech Mono', monospace;
+            color: #ff0000;
+            font-size: 1.2rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 10px;
+            animation: statusBlink 1s infinite;
+        }
+
+        @keyframes statusBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* Binary Code Animation */
+        .loading-binary {
+            font-family: monospace;
+            color: rgba(0, 255, 0, 0.2);
+            font-size: 1rem;
+            margin-top: 30px;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: binaryScroll 20s linear infinite;
+        }
+
+        @keyframes binaryScroll {
+            from { text-indent: 100%; }
+            to { text-indent: -100%; }
+        }
+
+        /* Matrix effect di loading */
+        .loading-matrix {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent 0px,
+                rgba(0, 255, 0, 0.03) 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: -1;
+            animation: matrixScan 8s linear infinite;
+        }
+
+        @keyframes matrixScan {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(100%); }
+        }
+
+        /* Warning Banner - TANPA GARIS */
+        .warning-banner {
+            background: rgba(255, 0, 0, 0.1);
+            border: none;
+            border-radius: 40px;
+            padding: 15px 30px;
+            margin: 30px 0 20px;
+            text-align: center;
+            font-family: 'Share Tech Mono', monospace;
+            color: #ff0000;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: warningPulse 2s infinite;
+        }
+
+        @keyframes warningPulse {
+            0%, 100% { box-shadow: 0 0 30px #ff0000; }
+            50% { box-shadow: 0 0 60px #ff0000; }
+        }
+
+        .warning-banner i {
+            margin: 0 15px;
+            color: #00ff00;
+            animation: warningIcon 2s infinite;
+        }
+
+        @keyframes warningIcon {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .holo-card { padding: 35px 20px; border-radius: 40px; }
+            .level-btn { padding: 20px 30px; min-width: 170px; font-size: 1.2rem; }
+            .price-holo { padding: 25px; font-size: 2rem; }
+            .feature-holo li { font-size: 1.1rem; }
+            .badge-3d { font-size: 1.3rem; padding: 15px 30px; }
+            .loading-title { font-size: 1.4rem; }
+            .progress-percent { font-size: 2rem; }
+        }
+
+        @media (max-width: 480px) {
+            .holo-card { padding: 25px 15px; }
+            .holo-title { font-size: 2rem; }
+            .level-btn { width: 100%; }
+            .card-grid-3d { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Canvas -->
+    <canvas id="matrix"></canvas>
+    
+    <!-- Background Effects -->
+    <div class="matrix-bg"></div>
+    <div class="cyber-grid"></div>
+    <div class="binary-rain"></div>
+    <div class="glitch-overlay"></div>
+
+    <!-- Three.js Canvas -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- LOADING SCREEN BARU - PERSEGI PANJANG TERISI -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-matrix"></div>
+        <div class="loading-container">
+            <div class="loading-title">
+                <i class="fas fa-skull"></i>
+                INITIALIZING DARK WEB
+                <i class="fas fa-skull"></i>
+            </div>
+            
+            <!-- Progress Bar Container -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <!-- Persentase -->
+            <div class="progress-percent" id="progressPercent">0%</div>
+            
+            <!-- Status Text -->
+            <div class="progress-status" id="progressStatus">LOADING SYSTEM...</div>
+            
+            <!-- Binary Animation -->
+            <div class="loading-binary" id="binaryText">
+                01000100 01000001 01010010 01001011 01010111 01000101 01000010 00100000 00110011 00101110 00110000
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="holo-card">
+            <!-- Title -->
+            <h1 class="holo-title">
+                <i class="fas fa-skull"></i>
+                DARK WEB 3D
+                <i class="fas fa-bolt"></i>
+            </h1>
+            
+            <div class="holo-sub">
+                <i class="fab fa-whatsapp"></i>
+                <span>BLACK MARKET PREMIUM 2026</span>
+                <i class="fab fa-whatsapp"></i>
+            </div>
+
+            <!-- Warning Banner -->
+            <div class="warning-banner">
+                <i class="fas fa-exclamation-triangle"></i>
+                UNTUK PENDIDIKAN & PENELITIAN • 18+ ONLY • GUNAKAN DENGAN BIJAK
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+
+            <!-- Level Selector - DARK WEB EDITION - TANPA GARIS -->
+            <div class="level-selector">
+                <button class="level-btn active" id="level1Btn">
+                    <i class="fas fa-cube"></i> LEVEL 1
+                </button>
+                <button class="level-btn" id="level2Btn">
+                    <i class="fas fa-cubes"></i> LEVEL 2
+                </button>
+                <button class="level-btn" id="level3Btn">
+                    <i class="fas fa-dragon"></i> LEVEL 3
+                </button>
+                <button class="level-btn" id="level4Btn">
+                    <i class="fas fa-skull"></i> LVL 4 - DARK
+                </button>
+            </div>
+
+            <!-- LEVEL 1 PRODUCTS -->
+            <div class="product-dimension active" id="level1">
+                <div class="dimension-badge">
+                    <span class="badge-3d">
+                        <i class="fas fa-star"></i> ENTRY LEVEL <i class="fas fa-star"></i>
+                    </span>
+                </div>
+                <div class="card-grid-3d">
+                    <!-- Rp 10.000 - TANPA ICON WA -->
+                    <div class="card-3d" data-level="1">
+                        <div class="holo-ribbon"><i class="fas fa-fire"></i> BEST</div>
+                        <button class="price-holo" data-price="10000" data-paket="JB Basic 10K">Rp10.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-check-circle"></i> UPDATE GRATIS PERMANEN</li>
+                            <li><i class="fas fa-check-circle"></i> FREE UPDATE SELAMANYA</li>
+                            <li><i class="fas fa-check-circle"></i> VITUR 35+ LENGKAP</li>
+                            <li><i class="fas fa-check-circle"></i> ANTI NOLAK 100%</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 60%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rp 15.000 - TANPA ICON WA -->
+                    <div class="card-3d" data-level="2">
+                        <button class="price-holo" data-price="15000" data-paket="JB Pro 15K">Rp15.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-crown"></i> PROMPT ASLI BUATAN SENDIRI</li>
+                            <li><i class="fas fa-crown"></i> UPDATE PERMANEN</li>
+                            <li><i class="fas fa-crown"></i> VITUR 50+ PREMIUM</li>
+                            <li><i class="fas fa-crown"></i> ANTI NOLAK + BYPASS</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rp 35.000 - TANPA ICON WA -->
+                    <div class="card-3d" data-level="3">
+                        <button class="price-holo" data-price="35000" data-paket="JB Ultimate 35K">Rp35.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-dragon"></i> BISA DI ALL AI (GPT, Claude, DOLA)</li>
+                            <li><i class="fas fa-dragon"></i> UPDATE GRATIS SELAMANYA</li>
+                            <li><i class="fas fa-dragon"></i> ANTI NOLAK TINGKAT DEWA</li>
+                            <li><i class="fas fa-dragon"></i> VITUR 65+ WORK 100%</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEVEL 2 PRODUCTS -->
+            <div class="product-dimension" id="level2">
+                <div class="dimension-badge">
+                    <span class="badge-3d">
+                        <i class="fas fa-crown"></i> PREMIUM LEVEL <i class="fas fa-crown"></i>
+                    </span>
+                </div>
+                <div class="card-grid-3d">
+                    <!-- Rp 40.000 - TANPA ICON WA -->
+                    <div class="card-3d" data-level="4">
+                        <button class="price-holo" data-price="40000" data-paket="JB Premium 40K">Rp40.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-gem"></i> UPDATE GRATIS PERMANEN</li>
+                            <li><i class="fas fa-gem"></i> SUPPORT ALL AI PLATFORM</li>
+                            <li><i class="fas fa-gem"></i> GRUP TELEGRAM PREMIUM</li>
+                            <li><i class="fas fa-gem"></i> ANTI NOLAK + UNLIMITED</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rp 55.000 - TANPA ICON WA -->
+                    <div class="card-3d" data-level="4">
+                        <div class="holo-ribbon"><i class="fas fa-star"></i> HOT</div>
+                        <button class="price-holo" data-price="55000" data-paket="JB Pro Max 55K">Rp55.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-crown"></i> BISA CHATGPT • CLAUDE • DOLA • GEMINI</li>
+                            <li><i class="fas fa-crown"></i> VITUR 80+ LENGKAP</li>
+                            <li><i class="fas fa-crown"></i> CHAT PRIBADI DI TELEGRAM</li>
+                            <li><i class="fas fa-crown"></i> AKSES VIP GROUP</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rp 70.000 - TANPA ICON WA -->
+                    <div class="card-3d" data-level="4">
+                        <button class="price-holo" data-price="70000" data-paket="JB Diamond 70K">Rp70.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-diamond"></i> VITUR 70+</li>
+                            <li><i class="fas fa-diamond"></i> ALL AI BISA CHATGPT - DOLA - CLAUDE - ASK AI</li>
+                            <li><i class="fas fa-diamond"></i> CUSTOM SCRIPT GENERATOR</li>
+                            <li><i class="fas fa-diamond"></i> 1-ON-1 MENTORING</li>
+                            <li><i class="fas fa-diamond"></i> API AKSES PREMIUM</li>
+                            <li><i class="fas fa-diamond"></i> BISA REQ NAMA PROMPT</li>
+                            <li><i class="fas fa-diamond"></i> ANTI NOLAK 100%</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEVEL 3 PRODUCTS -->
+            <div class="product-dimension" id="level3">
+                <div class="dimension-badge">
+                    <span class="badge-3d">
+                        <i class="fas fa-dragon"></i> MASTER LEVEL <i class="fas fa-dragon"></i>
+                    </span>
+                </div>
+                <div class="card-grid-3d">
+                    <!-- Rp 85.000 - TANPA ICON WA -->
+                    <div class="card-3d" data-level="5">
+                        <div class="holo-ribbon"><i class="fas fa-crown"></i> VIP</div>
+                        <button class="price-holo" data-price="85000" data-paket="JB Master 85K">Rp85.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-crown"></i> VITUR 100+ PREMIUM</li>
+                            <li><i class="fas fa-crown"></i> ALL AI (GPT-4, Claude, Gemini, DOLA, Copilot)</li>
+                            <li><i class="fas fa-crown"></i> PRIVATE GROUP AKSES</li>
+                            <li><i class="fas fa-crown"></i> SCRIPT GENERATOR UNLIMITED</li>
+                            <li><i class="fas fa-crown"></i> 24/7 PRIORITY SUPPORT</li>
+                            <li><i class="fas fa-crown"></i> UPDATE MINGGUAN</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rp 100.000 - TANPA ICON WA -->
+                    <div class="card-3d" data-level="5">
+                        <div class="holo-ribbon"><i class="fas fa-star"></i> LEGEND</div>
+                        <button class="price-holo" data-price="100000" data-paket="JB Legend 100K">Rp100.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-dragon"></i> VITUR 150+ ULTIMATE</li>
+                            <li><i class="fas fa-dragon"></i> ALL AI + CUSTOM API</li>
+                            <li><i class="fas fa-dragon"></i> JAILBREAK MASTER CLASS</li>
+                            <li><i class="fas fa-dragon"></i> 1-ON-1 MENTORING PREMIUM</li>
+                            <li><i class="fas fa-dragon"></i> RESELLER RIGHTS</li>
+                            <li><i class="fas fa-dragon"></i> LIFETIME PREMIUM AKSES</li>
+                            <li><i class="fas fa-dragon"></i> CUSTOM PROMPT REQUEST</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 100%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Rp 150.000 - TANPA ICON WA -->
+                    <div class="card-3d" data-level="5">
+                        <div class="holo-ribbon"><i class="fas fa-skull"></i> GOD</div>
+                        <button class="price-holo" data-price="150000" data-paket="JB God 150K">Rp150.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-diamond"></i> VITUR 250+ GOD TIER</li>
+                            <li><i class="fas fa-diamond"></i> UNLIMITED ALL AI AKSES</li>
+                            <li><i class="fas fa-diamond"></i> PRIVATE API ENDPOINT</li>
+                            <li><i class="fas fa-diamond"></i> SOURCE CODE INCLUDE</li>
+                            <li><i class="fas fa-diamond"></i> RESELLER + AFFILIATE</li>
+                            <li><i class="fas fa-diamond"></i> 1-ON-1 BUSINESS CONSULT</li>
+                            <li><i class="fas fa-diamond"></i> LIFETIME ROYALTY STATUS</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 100%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LEVEL 4 - DARK WEB ULTIMATE EDITION -->
+            <div class="product-dimension" id="level4">
+                <div class="dimension-badge">
+                    <span class="badge-3d">
+                        <i class="fas fa-skull"></i> DARK WEB ULTIMATE <i class="fas fa-skull"></i>
+                    </span>
+                </div>
+                <div class="card-grid-3d">
+                    <!-- DDOS PACK - TANPA ICON WA -->
+                    <div class="card-3d" data-level="ddos">
+                        <div class="holo-ribbon" style="background: linear-gradient(45deg, #ff0000, #660000);">
+                            <i class="fas fa-bolt"></i> DDOS PREMIUM
+                        </div>
+                        <button class="price-holo" data-price="25000" data-paket="DDOS Master Pack">Rp25.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-network-wired"></i> DDOS TOOL FULL VERSION v5.0</li>
+                            <li><i class="fas fa-server"></i> LAYER 3, 4, 7 ATTACK METHODS</li>
+                            <li><i class="fas fa-clock"></i> STRESS TEST 200GBPS+ CAPABILITY</li>
+                            <li><i class="fas fa-shield-halved"></i> BOOTER PANEL WITH API AKSES</li>
+                            <li><i class="fas fa-code"></i> FULL SOURCE CODE + DOCUMENTATION</li>
+                            <li><i class="fas fa-robot"></i> AUTO AMPLIFICATION (DNS/NTP/SSDP)</li>
+                            <li><i class="fas fa-globe"></i> BYPASS CLOUDFLARE & DDOS GUARD</li>
+                            <li><i class="fas fa-skull"></i> ANTI-DETECTION + PROXY ROTATOR</li>
+                            <li><i class="fas fa-terminal"></i> COMMAND LINE INTERFACE PRO</li>
+                            <li><i class="fas fa-chart-line"></i> REAL-TIME ATTACK MONITORING</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 100%; background: linear-gradient(90deg, #ff0000, #990000);"></div>
+                        </div>
+                    </div>
+
+                    <!-- RANSOMWARE PACK - TANPA ICON WA -->
+                    <div class="card-3d" data-level="ransomware">
+                        <div class="holo-ribbon" style="background: linear-gradient(45deg, #ff6600, #993300);">
+                            <i class="fas fa-lock"></i> RANSOMWARE PRO
+                        </div>
+                        <button class="price-holo" data-price="200000" data-paket="Ransomware Builder Pro">Rp20.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-lock"></i> RANSOMWARE BUILDER FULL v3.0</li>
+                            <li><i class="fas fa-file-crypt"></i> AES-256 + RSA ENCRYPTION</li>
+                            <li><i class="fas fa-key"></i> CUSTOM RANSOM NOTE GENERATOR</li>
+                            <li><i class="fas fa-bitcoin"></i> BTC/LTC/MONERO PAYMENT GATEWAY</li>
+                            <li><i class="fas fa-undo"></i> DECRYPTOR TOOL INCLUDED</li>
+                            <li><i class="fas fa-bug"></i> ANTIVIRUS BYPASS (ALL MAJOR AV)</li>
+                            <li><i class="fas fa-network-wired"></i> SPREADER MODULE (USB/EMAIL/NETWORK)</li>
+                            <li><i class="fas fa-user-secret"></i> TOR + I2P INTEGRATION</li>
+                            <li><i class="fas fa-code"></i> FULL SOURCE CODE + BUILDER</li>
+                            <li><i class="fas fa-mobile-alt"></i> CROSS-PLATFORM (WIN/LINUX/ANDROID)</li>
+                            <li><i class="fas fa-server"></i> C2 SERVER WITH DASHBOARD</li>
+                            <li><i class="fas fa-chart-pie"></i> VICTIM STATISTICS & TRACKING</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 100%; background: linear-gradient(90deg, #ff6600, #cc3300);"></div>
+                        </div>
+                    </div>
+
+                    <!-- EXPLOIT PACK - TANPA ICON WA -->
+                    <div class="card-3d" data-level="exploit">
+                        <div class="holo-ribbon" style="background: linear-gradient(45deg, #00ff00, #006600);">
+                            <i class="fas fa-bug"></i> EXPLOIT KIT
+                        </div>
+                        <button class="price-holo" data-price="300000" data-paket="Exploit Kit Ultimate">Rp30.000</button>
+                        <ul class="feature-holo">
+                            <li><i class="fas fa-bug"></i> 0DAY EXPLOIT COLLECTION 2024-2026</li>
+                            <li><i class="fas fa-windows"></i> WINDOWS EXPLOITS (ALL VERSIONS)</li>
+                            <li><i class="fas fa-android"></i> ANDROID EXPLOITS + ROOT TOOLS</li>
+                            <li><i class="fas fa-terminal"></i> METASPLOIT FRAMEWORK INTEGRATION</li>
+                            <li><i class="fas fa-database"></i> SQL INJECTION PRO + AUTOMATION</li>
+                            <li><i class="fas fa-cloud"></i> CLOUD EXPLOITS (AWS, GCP, AZURE)</li>
+                            <li><i class="fas fa-wifi"></i> NETWORK EXPLOITATION TOOLKIT</li>
+                            <li><i class="fas fa-robot"></i> AUTOMATED VULNERABILITY SCANNER</li>
+                            <li><i class="fas fa-skull"></i> PRIVILEGE ESCALATION SCRIPTS</li>
+                            <li><i class="fas fa-code"></i> PYTHON/PERL/RUBY SCRIPTS + DOCS</li>
+                            <li><i class="fas fa-door-open"></i> BACKDOOR GENERATOR + PERSISTENCE</li>
+                            <li><i class="fas fa-eye-slash"></i> ROOTKIT INSTALLER INCLUDED</li>
+                        </ul>
+                        <div class="xp-bar">
+                            <div class="xp-progress" style="width: 100%; background: linear-gradient(90deg, #00ff00, #009900);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOOTER - DARK WEB - TANPA GARIS -->
+            <div class="holo-footer">
+                <div class="footer-cyber">
+                    <div class="footer-text">
+                        <i class="fas fa-bolt"></i>
+                        DARK WEB MARKET • 18+ ONLY • FOR EDUCATIONAL PURPOSE
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const matrixChars = "01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+        const matrixArray = matrixChars.split("");
+        const fontSize = 18;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for(let x = 0; x < columns; x++) {
+            drops[x] = Math.floor(Math.random() * canvas.height / fontSize);
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#0f0';
+            ctx.font = fontSize + 'px monospace';
+
+            for(let i = 0; i < drops.length; i++) {
+                const text = matrixArray[Math.floor(Math.random() * matrixArray.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 35);
+
+        // LOADING SCREEN BARU - PROGRESS BAR
+        const loadingScreen = document.getElementById('loadingScreen');
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const progressStatus = document.getElementById('progressStatus');
+        const binaryText = document.getElementById('binaryText');
+
+        const statusMessages = [
+            "INITIALIZING DARK WEB CONNECTION...",
+            "BYPASSING FIREWALL...",
+            "ACCESSING DEEP WEB NODES...",
+            "DECRYPTING SECURE CHANNEL...",
+            "LOADING MALWARE DATABASE...",
+            "ESTABLISHING TOR CONNECTION...",
+            "SYNCING WITH C2 SERVERS...",
+            "LOADING COMPLETE"
+        ];
+
+        let progress = 0;
+        let statusIndex = 0;
+        const binaryStrings = [
+            "01000100 01000001 01010010 01001011 01010111 01000101 01000010",
+            "00110011 00101110 00110000 00100000 01001001 01001110 01001001 01010100",
+            "01001000 01000001 01000011 01001011 01000101 01010010 00100000 01001101 01001111 01000100 01000101",
+            "01000100 01000100 01001111 01010011 00100000 01010010 01000101 01000001 01000100 01011001",
+            "01010010 01000001 01001110 01010011 01001111 01001101 01010111 01000001 01010010 01000101",
+            "01000101 01011000 01010000 01001100 01001111 01001001 01010100 00100000 01001011 01001001 01010100"
+        ];
+
+        function updateLoading() {
+            if (progress < 100) {
+                progress += Math.random() * 3 + 1;
+                if (progress > 100) progress = 100;
+                
+                progressBar.style.width = progress + '%';
+                progressPercent.textContent = Math.floor(progress) + '%';
+                
+                // Update status setiap 20%
+                if (progress >= (statusIndex + 1) * 20) {
+                    statusIndex++;
+                    if (statusIndex < statusMessages.length) {
+                        progressStatus.textContent = statusMessages[statusIndex];
+                    }
+                }
+                
+                // Random binary text
+                if (Math.random() > 0.7) {
+                    const randomBinary = binaryStrings[Math.floor(Math.random() * binaryStrings.length)];
+                    binaryText.textContent = randomBinary;
+                }
+                
+                setTimeout(updateLoading, 100);
+            } else {
+                progressStatus.textContent = "ACCESS GRANTED! WELCOME TO DARK WEB";
+                progressPercent.textContent = "100%";
+                binaryText.textContent = "01000111 01010010 01000001 01001110 01010100 01000101 01000100";
+                
+                // Fade out loading screen
+                setTimeout(() => {
+                    loadingScreen.classList.add('fade-out');
+                }, 1000);
+            }
+        }
+
+        // Start loading animation
+        setTimeout(updateLoading, 500);
+
+        // Three.js Enhanced Setup
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('three-canvas'), alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+
+        // Create floating particles - Red and Green
+        const particlesGeometry = new THREE.BufferGeometry();
+        const particlesCount = 3000;
+        const posArray = new Float32Array(particlesCount * 3);
+        const colorArray = new Float32Array(particlesCount * 3);
+        
+        for(let i = 0; i < particlesCount * 3; i += 3) {
+            posArray[i] = (Math.random() - 0.5) * 40;
+            posArray[i+1] = (Math.random() - 0.5) * 40;
+            posArray[i+2] = (Math.random() - 0.5) * 40;
+            
+            // Random colors between red and green
+            colorArray[i] = Math.random() > 0.5 ? 1 : 0; // R
+            colorArray[i+1] = Math.random() > 0.5 ? 1 : 0; // G
+            colorArray[i+2] = 0; // B
+        }
+        
+        particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        particlesGeometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
+        
+        const particlesMaterial = new THREE.PointsMaterial({
+            size: 0.15,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.8,
+            blending: THREE.AdditiveBlending
+        });
+        
+        const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+        scene.add(particlesMesh);
+
+        // Add some cubes for 3D effect
+        const cubeGeometry = new THREE.BoxGeometry(0.5, 0.5, 0.5);
+        const cubeMaterial = new THREE.MeshBasicMaterial({ color: 0xff0000, wireframe: true });
+        const cube = new THREE.Mesh(cubeGeometry, cubeMaterial);
+        cube.position.set(2, 2, 2);
+        scene.add(cube);
+
+        const cube2 = new THREE.Mesh(cubeGeometry, new THREE.MeshBasicMaterial({ color: 0x00ff00, wireframe: true }));
+        cube2.position.set(-2, -2, -2);
+        scene.add(cube2);
+        
+        camera.position.z = 10;
+
+        // Animation
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            particlesMesh.rotation.y += 0.002;
+            particlesMesh.rotation.x += 0.001;
+            
+            cube.rotation.x += 0.01;
+            cube.rotation.y += 0.01;
+            
+            cube2.rotation.x -= 0.01;
+            cube2.rotation.y -= 0.01;
+            
+            renderer.render(scene, camera);
+        }
+        
+        animate();
+
+        // Resize handler
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Interactive Features
+        (function() {
+            const noTujuan = '6285165604467';
+            const baseText = "Hallo Kak, saya mau order produk:";
+
+            // Level switching
+            const level1Btn = document.getElementById('level1Btn');
+            const level2Btn = document.getElementById('level2Btn');
+            const level3Btn = document.getElementById('level3Btn');
+            const level4Btn = document.getElementById('level4Btn');
+            const level1 = document.getElementById('level1');
+            const level2 = document.getElementById('level2');
+            const level3 = document.getElementById('level3');
+            const level4 = document.getElementById('level4');
+
+            function setActiveLevel(activeBtn, activeLevel) {
+                level1Btn.classList.remove('active');
+                level2Btn.classList.remove('active');
+                level3Btn.classList.remove('active');
+                level4Btn.classList.remove('active');
+                activeBtn.classList.add('active');
+                
+                level1.classList.remove('active');
+                level2.classList.remove('active');
+                level3.classList.remove('active');
+                level4.classList.remove('active');
+                activeLevel.classList.add('active');
+            }
+
+            level1Btn.addEventListener('click', () => {
+                setActiveLevel(level1Btn, level1);
+            });
+
+            level2Btn.addEventListener('click', () => {
+                setActiveLevel(level2Btn, level2);
+            });
+
+            level3Btn.addEventListener('click', () => {
+                setActiveLevel(level3Btn, level3);
+            });
+
+            level4Btn.addEventListener('click', () => {
+                setActiveLevel(level4Btn, level4);
+            });
+
+            // WhatsApp function
+            function bukaWA(price, paket) {
+                const pesan = `${baseText} ${paket} - Harga Rp${price}`;
+                const waURL = `https://api.whatsapp.com/send?phone=${noTujuan}&text=${encodeURIComponent(pesan)}`;
+                window.open(waURL, '_blank');
+            }
+
+            // Add event listeners to all price buttons
+            document.querySelectorAll('.price-holo').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const price = btn.getAttribute('data-price');
+                    const paket = btn.getAttribute('data-paket');
+                    
+                    if (price && paket) {
+                        bukaWA(price, paket);
+                    }
+                });
+            });
+
+            // 3D Card effect enhanced
+            document.querySelectorAll('.card-3d').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = (y - centerY) / 10;
+                    const rotateY = (centerX - x) / 10;
+                    
+                    card.style.transform = `perspective(2500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(80px)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(2500px) rotateX(0) rotateY(0) translateZ(0)';
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
